@@ -1,5 +1,10 @@
 package vulcao.estruturas;
 
+/**
+ * Nó de uma estrutura simplesmente ligada: guarda um elemento e a referência para o nó seguinte.
+ *
+ * @param <T> tipo do elemento
+ */
 public class LinearNode<T> {
 
     /** Nó seguinte, ou null se este for o último. */

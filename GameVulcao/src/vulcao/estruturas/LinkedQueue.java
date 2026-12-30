@@ -3,6 +3,11 @@ package vulcao.estruturas;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 
+/**
+ * Fila implementada com uma lista simplesmente ligada. O primeiro elemento a entrar é o primeiro a sair.
+ *
+ * @param <T> tipo dos elementos
+ */
 public class LinkedQueue<T> implements QueueADT<T>, Iterable<T> {
 
     /** Frente da fila (próximo a sair). */

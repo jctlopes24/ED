@@ -1,8 +1,15 @@
 package vulcao.estruturas;
 
+import java.util.ConcurrentModificationException;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 
+/**
+ * Lista duplamente ligada: base comum da lista ordenada e da não ordenada.
+ * Tem as operações que não dependem da forma de inserir (remover, consultar e percorrer).
+ *
+ * @param <T> tipo dos elementos
+ */
 public abstract class DoubleLinkedList<T> implements ListADT<T> {
 
     /** Primeiro nó da lista, ou null se estiver vazia. */
@@ -11,12 +18,15 @@ public abstract class DoubleLinkedList<T> implements ListADT<T> {
     protected DoubleNode<T> tail;
     /** Número de elementos na lista. */
     protected int count;
+    /** Número de modificações estruturais (adições e remoções), usado pelos iteradores. */
+    protected int modCount;
 
     /** Cria uma lista vazia. */
     public DoubleLinkedList() {
         head = null;
         tail = null;
         count = 0;
+        modCount = 0;
     }
 
     @Override
@@ -32,6 +42,7 @@ public abstract class DoubleLinkedList<T> implements ListADT<T> {
             head.setPrevious(null);
         }
         count--;
+        modCount++;
         return result;
     }
 
@@ -48,6 +59,7 @@ public abstract class DoubleLinkedList<T> implements ListADT<T> {
             tail.setNext(null);
         }
         count--;
+        modCount++;
         return result;
     }
 
@@ -70,6 +82,7 @@ public abstract class DoubleLinkedList<T> implements ListADT<T> {
             node.getPrevious().setNext(node.getNext());
             node.getNext().setPrevious(node.getPrevious());
             count--;
+            modCount++;
         }
         return node.getElement();
     }
@@ -177,41 +190,30 @@ public abstract class DoubleLinkedList<T> implements ListADT<T> {
         return result;
     }
 
-    /**
-     * Copia os elementos para um array do tipo pedido (ex.: list.toArray(new Double[0])).
-     * Se o array recebido for pequeno demais, é criado outro do mesmo tipo.
-     * É preciso receber o array porque, em Java, não se pode fazer "new T[n]".
-     *
-     * @param array array do tipo pretendido, usado se tiver capacidade suficiente
-     * @return o array recebido (ou um novo do mesmo tipo) com os elementos da lista
-     */
-    @SuppressWarnings("unchecked")
-    public T[] toArray(T[] array) {
-        if (array.length < count) {
-            array = (T[]) java.lang.reflect.Array.newInstance(
-                    array.getClass().getComponentType(), count);
-        }
-        int i = 0;
-        DoubleNode<T> current = head;
-        while (current != null) {
-            array[i++] = current.getElement();
-            current = current.getNext();
-        }
-        if (array.length > count) {
-            array[count] = null;   // marca o fim, como o java.util.Collection
-        }
-        return array;
-    }
-
     // ---------- Iterador (inner class) ----------
-    /** Iterador do primeiro para o último nó, sem suporte para remoção. */
+    /**
+     * Iterador do primeiro para o último nó, sem suporte para remoção.
+     * Se a lista for modificada durante a iteração, hasNext() e next() lançam
+     * {@link ConcurrentModificationException}.
+     */
     private class BasicIterator implements Iterator<T> {
 
         /** Nó cujo elemento será devolvido pelo próximo next(). */
         private DoubleNode<T> current = head;
 
+        /** Valor de modCount quando o iterador foi criado. */
+        private final int expectedModCount = modCount;
+
+        /** Verifica se a lista foi modificada desde a criação do iterador. */
+        private void checkModification() {
+            if (modCount != expectedModCount) {
+                throw new ConcurrentModificationException();
+            }
+        }
+
         @Override
         public boolean hasNext() {
+            checkModification();
             return current != null;
         }
 

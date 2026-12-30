@@ -1,5 +1,10 @@
 package vulcao.estruturas;
 
+/**
+ * Lista não ordenada: quem a usa decide onde fica cada elemento.
+ *
+ * @param <T> tipo dos elementos
+ */
 public interface UnorderedListADT<T> extends ListADT<T> {
 
     /**

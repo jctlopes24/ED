@@ -1,7 +1,10 @@
 package vulcao.estruturas;
 
-// primeiro elemento inserido é o primeiro a sair.
-
+/**
+ * Fila: o primeiro elemento inserido é o primeiro a sair.
+ *
+ * @param <T> tipo dos elementos
+ */
 public interface QueueADT<T> {
 
     /**

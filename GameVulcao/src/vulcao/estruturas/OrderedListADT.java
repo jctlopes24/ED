@@ -1,5 +1,10 @@
 package vulcao.estruturas;
 
+/**
+ * Lista ordenada: são os próprios elementos que determinam a sua posição.
+ *
+ * @param <T> tipo dos elementos
+ */
 public interface OrderedListADT<T> extends ListADT<T> {
 
     /**

@@ -26,6 +26,7 @@ public class DoubleLinkedUnorderedList<T>
             head = newNode;
         }
         count++;
+        modCount++;
     }
 
     @Override
@@ -40,6 +41,7 @@ public class DoubleLinkedUnorderedList<T>
             tail = newNode;
         }
         count++;
+        modCount++;
     }
 
     @Override
@@ -62,5 +64,6 @@ public class DoubleLinkedUnorderedList<T>
             after.setPrevious(newNode);
         }
         count++;
+        modCount++;
     }
 }

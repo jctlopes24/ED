@@ -1,5 +1,10 @@
 package vulcao.estruturas;
 
+/**
+ * Nó de uma lista duplamente ligada: guarda um elemento e as referências para o nó anterior e o seguinte.
+ *
+ * @param <E> tipo do elemento
+ */
 public class DoubleNode<E> {
 
     /** Nó seguinte, ou null se este for o último. */
