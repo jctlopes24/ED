@@ -4,12 +4,6 @@ import java.util.ConcurrentModificationException;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 
-/**
- * Lista duplamente ligada: base comum da lista ordenada e da não ordenada.
- * Tem as operações que não dependem da forma de inserir (remover, consultar e percorrer).
- *
- * @param <T> tipo dos elementos
- */
 public abstract class DoubleLinkedList<T> implements ListADT<T> {
 
     /** Primeiro nó da lista, ou null se estiver vazia. */
@@ -18,7 +12,6 @@ public abstract class DoubleLinkedList<T> implements ListADT<T> {
     protected DoubleNode<T> tail;
     /** Número de elementos na lista. */
     protected int count;
-    /** Número de modificações estruturais (adições e remoções), usado pelos iteradores. */
     protected int modCount;
 
     /** Cria uma lista vazia. */
@@ -191,20 +184,14 @@ public abstract class DoubleLinkedList<T> implements ListADT<T> {
     }
 
     // ---------- Iterador (inner class) ----------
-    /**
-     * Iterador do primeiro para o último nó, sem suporte para remoção.
-     * Se a lista for modificada durante a iteração, hasNext() e next() lançam
-     * {@link ConcurrentModificationException}.
-     */
+    /** Iterador do primeiro para o último nó, sem suporte para remoção. */
     private class BasicIterator implements Iterator<T> {
 
         /** Nó cujo elemento será devolvido pelo próximo next(). */
         private DoubleNode<T> current = head;
 
-        /** Valor de modCount quando o iterador foi criado. */
         private final int expectedModCount = modCount;
 
-        /** Verifica se a lista foi modificada desde a criação do iterador. */
         private void checkModification() {
             if (modCount != expectedModCount) {
                 throw new ConcurrentModificationException();

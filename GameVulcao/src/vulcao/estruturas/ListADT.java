@@ -2,11 +2,6 @@ package vulcao.estruturas;
 
 import java.util.Iterator;
 
-/**
- * Operações comuns a todos os tipos de lista.
- *
- * @param <T> tipo dos elementos
- */
 public interface ListADT<T> extends Iterable<T> {
 
     /**

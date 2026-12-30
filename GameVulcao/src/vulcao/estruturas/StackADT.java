@@ -1,10 +1,7 @@
 package vulcao.estruturas;
 
-/**
- * Pilha: o último elemento inserido é o primeiro a sair.
- *
- * @param <T> tipo dos elementos
- */
+ // o último elemento inserido é o primeiro a sair.
+
 public interface StackADT<T> {
 
     /**

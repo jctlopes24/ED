@@ -6,20 +6,13 @@ import vulcao.estruturas.ArrayBinaryTree;
 import vulcao.estruturas.ElementNotFoundException;
 import vulcao.estruturas.EmptyCollectionException;
 
-/** Demonstra a utilização da árvore binária em array e verifica os resultados. */
 public class DemoArvore {
 
     private static final Verificador V = new Verificador();
 
-    /** Classe só com métodos estáticos. */
     private DemoArvore() {
     }
 
-    /**
-     * Executa a demonstração.
-     *
-     * @param args não usado
-     */
     public static void main(String[] args) {
         demoTravessias();
         demoPesquisa();
@@ -28,7 +21,6 @@ public class DemoArvore {
         V.terminar();
     }
 
-    /** Usa a árvore de exemplo da Aula 9 (slides 25 a 33). */
     private static void demoTravessias() {
         System.out.println("-- Travessias");
         ArvorePreenchida<String> arvore = criarExemplo();
@@ -109,10 +101,6 @@ public class DemoArvore {
         return sb.toString();
     }
 
-    /**
-     * A árvore binária não tem operação para adicionar, por isso a demonstração usa esta
-     * subclasse, que preenche a posição livre seguinte.
-     */
     private static class ArvorePreenchida<T> extends ArrayBinaryTree<T> {
 
         void acrescentar(T element) {

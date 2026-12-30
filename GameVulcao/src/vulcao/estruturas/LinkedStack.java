@@ -3,11 +3,6 @@ package vulcao.estruturas;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 
-/**
- * Pilha implementada com uma lista simplesmente ligada. O último elemento a entrar é o primeiro a sair.
- *
- * @param <T> tipo dos elementos
- */
 public class LinkedStack<T> implements StackADT<T>, Iterable<T> {
 
     /** Topo da pilha (próximo a sair). */

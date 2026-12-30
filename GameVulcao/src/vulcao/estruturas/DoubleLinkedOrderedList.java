@@ -1,11 +1,5 @@
 package vulcao.estruturas;
 
-/**
- * Lista ordenada duplamente ligada: a posição de cada elemento é dada pelo seu compareTo.
- * Elementos iguais ficam pela ordem em que foram inseridos.
- *
- * @param <T> tipo dos elementos, que têm de ser comparáveis
- */
 public class DoubleLinkedOrderedList<T extends Comparable<T>>
         extends DoubleLinkedList<T> implements OrderedListADT<T> {
 

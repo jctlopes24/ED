@@ -8,23 +8,13 @@ import vulcao.estruturas.DoubleLinkedUnorderedList;
 import vulcao.estruturas.ElementNotFoundException;
 import vulcao.estruturas.EmptyCollectionException;
 
-/**
- * Demonstra a utilização das listas e verifica os resultados.
- * Cada linha mostra OK ou FALHOU; no fim aparece o número de falhas.
- */
 public class DemoListas {
 
     private static final Verificador V = new Verificador();
 
-    /** Classe só com métodos estáticos. */
     private DemoListas() {
     }
 
-    /**
-     * Executa a demonstração.
-     *
-     * @param args não usado
-     */
     public static void main(String[] args) {
         demoOrdenada();
         demoNaoOrdenada();
@@ -145,7 +135,6 @@ public class DemoListas {
         }
     }
 
-    /** Elemento com prioridade, para demonstrar empates. */
     private static class Tarefa implements Comparable<Tarefa> {
 
         private final String nome;

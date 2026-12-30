@@ -5,20 +5,13 @@ import vulcao.estruturas.EmptyCollectionException;
 import vulcao.estruturas.HeapADT;
 import vulcao.modelo.Sobrevivente;
 
-/** Demonstra a utilização da minheap em array e verifica os resultados. */
 public class DemoHeap {
 
     private static final Verificador V = new Verificador();
 
-    /** Classe só com métodos estáticos. */
     private DemoHeap() {
     }
 
-    /**
-     * Executa a demonstração.
-     *
-     * @param args não usado
-     */
     public static void main(String[] args) {
         demoApontamentos();
         demoOrdemDeSaida();
@@ -28,7 +21,6 @@ public class DemoHeap {
         V.terminar();
     }
 
-    /** Usa os exemplos do CAP14 (14.4 e 14.5). */
     private static void demoApontamentos() {
         System.out.println("-- Exemplos do CAP14");
         HeapADT<Integer> heap = criar(3, 5, 4, 8, 7, 9);
@@ -71,10 +63,6 @@ public class DemoHeap {
         V.verificar("findMin lança exceção", true, lancou);
     }
 
-    /**
-     * Testa todos os tamanhos até 120, incluindo array quase cheio (50 posições) e expandido.
-     * Com 101 primo, i * 37 % 101 baralha os valores.
-     */
     private static void demoMuitosElementos() {
         System.out.println("-- Muitos elementos");
         int errados = 0;
@@ -100,7 +88,6 @@ public class DemoHeap {
         V.verificar("erros de ordem em 120 tamanhos", 0, errados);
     }
 
-    /** Cenário do jogo: o sobrevivente com menos turnos restantes sai primeiro. */
     private static void demoSobreviventes() {
         System.out.println("-- Sobreviventes por urgência");
         HeapADT<Sobrevivente> heap = new ArrayHeap<>();
